@@ -29,39 +29,23 @@ Help mentees improve by tracking their competitive progress
 This system simplifies the process of monitoring multiple students’ competitive programming growth and makes mentorship more data-driven and transparent.
 
 🏗️ Tech Stack
-🖥️ Frontend
 
-React.js
+- **Frontend:** React, React Router, Tailwind CSS, Chart.js, Clerk
+- **Backend:** Express (Node 22.18+), MySQL 8, Clerk, Cheerio
+- **Stats:** Codeforces official API; CodeChef public profile pages (scraped, so a CodeChef redesign can break it)
 
-React Router
+🚀 Setup
 
-Axios
+1. Run `npm install`.
+2. Copy `.env.example` to `.env.local`.
+3. Create an application at https://dashboard.clerk.com, open **API keys**, and copy the publishable and secret keys into `VITE_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`.
+4. Start MySQL (Windows, admin PowerShell: `Start-Service MySQL80`) and fill in the `DB_*` values.
+5. Run `npm run db:setup` to create the database and table.
+6. Run `npm run dev` and open http://127.0.0.1:5173.
 
-React Query
+Never commit `.env.local`. Any Clerk user can sign up as a mentor; restrict sign-ups in the Clerk dashboard if needed.
 
-Chart.js
-
-Styled Components
-
-Clerk (for authentication)
-
-⚙️ Backend
-
-Express.js
-
-MongoDB Atlas
-
-Mongoose
-
-Axios
-
-Clerk SDK
-
-Helmet, CORS, Morgan
-
-Express Validator
-
-Cheerio (for CodeChef web scraping)
+Other commands: `npm run build` then `npm start` (serves the API and built site together), `npm run typecheck`, `npm run lint`, `npm test` (point `DB_*` at a disposable database first).
 
 🔐 Features
 👨‍🏫 Mentor Dashboard
@@ -112,12 +96,4 @@ Support for multiple mentors per mentee
 
 🚀 Deployment
 
-You can deploy:
-
-Frontend: Vercel or Netlify
-
-Backend: Render, Railway, or Heroku
-
-Database: MongoDB Atlas
-
-After deployment, update the environment variables in both client and server.
+Run `npm run build` and `npm start` on any Node host with a MySQL 8 database. Set the variables in `.env.example`, including `APP_ORIGIN`, before building.
