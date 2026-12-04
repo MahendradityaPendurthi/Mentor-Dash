@@ -1,6 +1,7 @@
 import { SignIn, useAuth, UserButton } from '@clerk/react';
 import { TrendingUp } from 'lucide-react';
 import { Link, Navigate, NavLink, Route, Routes } from 'react-router';
+import Footer from './components/Footer';
 import { Spinner } from './components/ui';
 import Dashboard from './pages/Dashboard';
 import Mentees from './pages/Mentees';
@@ -26,16 +27,19 @@ export default function App() {
   if (!isLoaded) return <Spinner />;
   if (!isSignedIn) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-6 p-6">
-        <Brand />
-        <p className="text-center text-slate-600">Track your mentees' CodeChef and Codeforces progress.</p>
-        <SignIn routing="hash" withSignUp />
+      <div className="flex min-h-screen flex-col">
+        <div className="flex flex-1 flex-col items-center justify-center gap-6 p-6">
+          <Brand />
+          <p className="text-center text-slate-600">Track your mentees' CodeChef and Codeforces progress.</p>
+          <SignIn routing="hash" withSignUp />
+        </div>
+        <Footer />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
           <Link to="/dashboard" aria-label="MentorDash home"><Brand compact /></Link>
@@ -46,7 +50,7 @@ export default function App() {
           <UserButton />
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
         <Routes>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/mentees" element={<Mentees />} />
@@ -54,6 +58,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </main>
+      <Footer />
     </div>
   );
 }

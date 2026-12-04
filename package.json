@@ -13,7 +13,8 @@
     "start": "node --env-file-if-exists=.env.local server/index.ts",
     "db:setup": "node --env-file=.env.local server/setup-db.ts",
     "test": "node --test \"server/test/*.test.ts\"",
-    "typecheck": "tsc -b --noEmit"
+    "typecheck": "tsc -b --noEmit",
+    "db:setup:prod": "node --env-file=.env.production.local server/setup-db.ts"
   },
   "dependencies": {
     "@clerk/express": "^2.1.102",
