@@ -1,47 +1,71 @@
-# Mentor-Vision
+# MentorDash
 
-A full-stack web application that lets mentors manage their mentees and follow their competitive programming progress on CodeChef and Codeforces. It is designed for college coding clubs, to make mentoring more data-driven and transparent.
+MentorDash helps mentors in college coding clubs keep track of their mentees' competitive programming progress. A mentor signs in, adds each mentee with their CodeChef and Codeforces usernames, and sees everyone's ratings, ranks and contest history in one place, without opening each profile separately.
 
 **Live site:** https://mentor-dash-sable.vercel.app
 
-## 🎯 Purpose
+![MentorDash dashboard](docs/screenshots/dashboard.png)
 
-A central dashboard where mentors can:
+## What it is meant to do
 
-- Sign in securely with Clerk
-- Add mentees with their CodeChef and Codeforces usernames
-- See each mentee's rating, rank and contest history
-- Manage their mentee list (add, search, remove)
+Mentoring a group of competitive programmers usually means checking several profiles on several sites and remembering how each student was doing last month. MentorDash brings that together:
 
-## 🔐 Features
+- **One list of mentees per mentor.** Each mentor has a private account and sees only their own mentees.
+- **Up-to-date stats.** Ratings and contest results come straight from CodeChef and Codeforces each time you look (cached for 15 minutes), so nothing has to be entered by hand.
+- **Progress over time.** A rating chart and the latest contests show whether a mentee is improving, so you know who needs attention.
 
-### 👨‍🏫 Mentor dashboard
-- Sign in and sign up with Clerk
-- Totals at a glance: mentees, and how many have CodeChef or Codeforces profiles
-- Recently added mentees
+## Features
 
-### 🧑‍🎓 Mentee management
-- Add mentees by name, CodeChef username and Codeforces username
-- Search the list, and remove mentees after a confirmation
-- Each mentor sees only their own mentees
+### Sign in
+Mentors sign up and sign in with Clerk, using email or Google.
 
-### 📊 Stats for each mentee
-- **CodeChef:** current and highest rating, stars, global and country rank, contest count
-- **Codeforces:** current and highest rating, title, contest count
-- A rating-over-time chart and the five most recent contests for each platform
+![Sign-in page](docs/screenshots/sign-in.png)
 
-<img width="1166" height="730" alt="Screenshot 2025-11-10 185009" src="https://github.com/user-attachments/assets/a71d2f69-8531-4e80-815d-5adddd23f43b" />
-<img width="1320" height="576" alt="Screenshot 2025-11-10 185059" src="https://github.com/user-attachments/assets/7868ef03-1a4d-49be-8ad7-6d9b7c127a0b" />
-<img width="665" height="532" alt="Screenshot 2025-11-10 185419" src="https://github.com/user-attachments/assets/e857f3d3-bb1e-4a45-803a-6ad7cae4fe34" />
+### Dashboard
+Totals at a glance (mentees, and how many have CodeChef or Codeforces profiles), plus the most recently added mentees. See the screenshot at the top.
 
-## 🏗️ Tech stack
+### Mentee management
+Add a mentee with their name and CodeChef and/or Codeforces username, search the list, and remove mentees after a confirmation.
+
+![Mentees page](docs/screenshots/mentees.png)
+
+### Stats for each mentee
+- **CodeChef:** current and highest rating, stars, global and country rank, number of rated contests
+- **Codeforces:** current and highest rating, title, number of rated contests
+- A rating-over-time chart (hover for each contest's details) and the five most recent contests for each platform
+
+![Mentee statistics page](docs/screenshots/mentee-stats.png)
+
+### Works on phones
+Every page adapts to small screens.
+
+<img src="docs/screenshots/mobile.png" alt="Mentees page on a phone" width="300" />
+
+*The screenshots use demo mentees linked to public CodeChef and Codeforces profiles.*
+
+## What's new in this version
+
+The first version (November 2025) was a React app built on Supabase. It had sign-in and a mentee list, but its stats pages were placeholders that showed no data. This version rebuilds it:
+
+| | First version | This version |
+|---|---|---|
+| **Sign-in** | Supabase email and password | Clerk, with email or Google sign-in |
+| **Database** | Supabase (hosted Postgres) | MySQL 8 locally; TiDB Cloud (MySQL-compatible) for the live site |
+| **Backend** | None; the browser talked to Supabase directly | Express API that checks every request and only ever returns the signed-in mentor's own mentees |
+| **CodeChef stats** | Placeholder text | Live rating, stars, ranks, rating chart and recent contests |
+| **Codeforces stats** | Placeholder text | Live rating, title, rating chart and recent contests, from the official Codeforces API |
+| **Design** | Basic layout | Redesigned pages, mentee search, a confirmation before removing a mentee, and a layout that works on phones |
+| **Hosting** | Not deployed | Live on Vercel; every update to `main` redeploys automatically |
+| **Reliability** | No tests | Automated tests for sign-in checks, input validation, mentors' data staying separate, and reading CodeChef pages |
+
+## Tech stack
 
 - **Frontend:** React, React Router, Tailwind CSS, Chart.js, Clerk
 - **Backend:** Express (Node 22.18+), MySQL 8, Clerk, Cheerio
-- **Stats:** the official Codeforces API, and CodeChef's public profile pages. CodeChef has no public API, so its stats are read from the page, and a CodeChef redesign can break them.
-- **Hosting:** Vercel (site and API), TiDB Cloud Serverless (MySQL-compatible database)
+- **Stats sources:** the official Codeforces API, and CodeChef's public profile pages. CodeChef has no public API, so its stats are read from the page, and a CodeChef redesign can break them.
+- **Hosting:** Vercel (site and API), TiDB Cloud Serverless (database)
 
-## 🚀 Run it locally
+## Run it locally
 
 1. Run `npm install`.
 2. Copy `.env.example` to `.env.local`.
@@ -54,23 +78,24 @@ Never commit `.env.local`. Anyone can sign up as a mentor unless you restrict si
 
 Other commands: `npm run typecheck`, `npm run lint`, and `npm test` (point `DB_*` at a disposable database first). `npm run build` followed by `npm start` serves the API and built site together on any Node host.
 
-## ☁️ Deploy to Vercel
+## Deploy to Vercel
 
-The site and the API run on Vercel: `api/index.ts` serves every `/api/*` request, and `vercel.json` routes everything else to the React app.
+The site and the API both run on Vercel: `api/index.ts` serves every `/api/*` request, and `vercel.json` sends every other path to the React app.
 
 1. Create a MySQL-compatible database that Vercel can reach, for example a free TiDB Cloud Serverless cluster.
 2. Put its connection details in `.env.production.local` (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`), then run `npm run db:setup:prod` to create the table.
 3. In the Vercel project's environment variables (Production), set `VITE_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, the `DB_*` values, and `APP_ORIGIN` (the site's address, such as `https://mentor-dash-sable.vercel.app`).
-4. Deploy with `npx vercel deploy --prod`.
+4. Deploy with `npx vercel deploy --prod`, or connect the GitHub repository in Vercel so every push to `main` deploys.
 
 Database connections always use TLS. Certificates are verified for remote hosts such as TiDB; `DB_SSL` overrides this (see `.env.example`).
 
-## 💡 Future enhancements
+## Future enhancements
 
-- Performance comparison charts across mentees
+- Performance comparisons across mentees
 - Email notifications for mentors
-- Support for multiple mentors per mentee
+- More than one mentor per mentee
+- More platforms, such as LeetCode and AtCoder
 
-## © Copyright
+## Copyright
 
 © 2025 [MahendradityaPendurthi](https://www.linkedin.com/in/mahendraditya-pendurthi/). All rights reserved.
