@@ -11,7 +11,12 @@ const publishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {publishableKey ? (
-      <ClerkProvider publishableKey={publishableKey} afterSignOutUrl="/">
+      <ClerkProvider
+        publishableKey={publishableKey}
+        afterSignOutUrl="/"
+        // Hides Clerk's "Development mode" badge. The app still uses development keys.
+        appearance={{ options: { unsafe_disableDevelopmentModeWarnings: true } }}
+      >
         <BrowserRouter>
           <App />
         </BrowserRouter>
