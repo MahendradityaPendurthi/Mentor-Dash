@@ -1,6 +1,6 @@
 # MentorDash
 
-MentorDash helps mentors in college coding clubs keep track of their mentees' competitive programming progress. A mentor signs in, adds each mentee with their CodeChef and Codeforces usernames, and sees everyone's ratings, ranks and contest history in one place, without opening each profile separately.
+MentorDash helps mentors in college coding clubs keep track of their mentees' competitive programming(cp) progress. A mentor signs in, adds each mentee with their CodeChef and Codeforces usernames, and sees everyone's ratings, ranks and contest history in one place, without opening each profile separately.
 
 **Live site:** https://mentor-dash-sable.vercel.app
 
